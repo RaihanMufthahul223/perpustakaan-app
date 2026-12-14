@@ -63,14 +63,22 @@
                 <div>
                     <p class="px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Data</p>
                     <div class="mt-2 space-y-1">
-                        <span title="Modul segera hadir" class="group flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-navy-800/50">
-                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-slate-400">
+                        <a href="{{ route('buku.index') }}" @class([
+                            'group flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold transition',
+                            'bg-indigo-600 text-white shadow-lg shadow-indigo-950/40' => request()->routeIs('buku.*'),
+                            'text-slate-400 hover:bg-navy-800/70 hover:text-white' => ! request()->routeIs('buku.*'),
+                        ])>
+                            <span @class([
+                                'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition',
+                                'bg-white/15 text-white' => request()->routeIs('buku.*'),
+                                'bg-navy-800 text-slate-400 group-hover:text-white' => ! request()->routeIs('buku.*'),
+                            ])>
                                 <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
                                 </svg>
                             </span>
                             <span>Data Master Buku</span>
-                        </span>
+                        </a>
                         <span title="Modul segera hadir" class="group flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-navy-800/50">
                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-slate-400">
                                 <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
@@ -100,14 +108,22 @@
             <div>
                 <p class="px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Informasi</p>
                 <div class="mt-2 space-y-1">
-                    <span title="Modul segera hadir" class="group flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-navy-800/50">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-slate-400">
+                    <a href="{{ route('buku.index') }}" @class([
+                        'group flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold transition',
+                        'bg-indigo-600 text-white shadow-lg shadow-indigo-950/40' => request()->routeIs('buku.*') && ! $isAdmin,
+                        'text-slate-400 hover:bg-navy-800/70 hover:text-white' => ! (request()->routeIs('buku.*') && ! $isAdmin),
+                    ])>
+                        <span @class([
+                            'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition',
+                            'bg-white/15 text-white' => request()->routeIs('buku.*') && ! $isAdmin,
+                            'bg-navy-800 text-slate-400 group-hover:text-white' => ! (request()->routeIs('buku.*') && ! $isAdmin),
+                        ])>
                             <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                             </svg>
                         </span>
                         <span>Katalog &amp; Pencarian</span>
-                    </span>
+                    </a>
                     <span title="Modul segera hadir" class="group flex cursor-not-allowed items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-navy-800/50">
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-slate-400">
                             <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">

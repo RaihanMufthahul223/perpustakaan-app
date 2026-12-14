@@ -106,8 +106,37 @@ Sistem ini menggunakan pendekatan **normalisasi katalog dan eksemplar (Opsi B)**
 * `resources/views/dashboard/index.blade.php`
 * `database/seeders/UserSeeder.php`
 
-### 5. Status Pengujian & Build
-* **Automated Testing:** `15 tests passed (53 assertions)` mencakup skenario login, registrasi, logout, pengecekan role, dan proteksi akses dashboard.
+### 5. Modul Data Master Buku & Eksemplar
+* CRUD katalog `buku` untuk Admin, serta akses baca katalog dan pencarian untuk Kepala Sekolah.
+* `KodeInventarisService` membuat kode otomatis berformat `INV-[KAT]-[DANA]-[TAHUN]-[URUT]` untuk setiap unit eksemplar dalam satu pengadaan.
+* Penambahan eksemplar baru melanjutkan nomor urut terakhir berdasarkan kategori, sumber dana, dan tahun yang sama.
+* Halaman kelola eksemplar menampilkan status sirkulasi, kondisi fisik, dan lokasi rak per unit. Admin dapat memperbarui kondisi fisik (`Baik`, `Rusak Ringan`, `Rusak Berat`) dan lokasi rak.
+* Pencarian dan filter katalog mencakup judul, pengarang, kategori, kode inventaris, sumber dana, kondisi fisik, dan status sirkulasi.
+* Cetak label KIB E tersedia dalam tata letak A4 siap cetak berisi kode inventaris, judul, pengarang, dan lokasi rak.
+* Penghapusan katalog ditolak jika masih ada eksemplar yang dipinjam atau memiliki riwayat transaksi.
+* Seeder buku contoh ditambahkan ke `DatabaseSeeder`.
+
+**File utama modul:**
+* `app/Http/Controllers/BukuController.php`
+* `app/Services/KodeInventarisService.php`
+* `app/Http/Requests/StoreBukuRequest.php`
+* `app/Http/Requests/UpdateBukuRequest.php`
+* `app/Http/Requests/StoreEksemplarRequest.php`
+* `app/Http/Requests/UpdateEksemplarRequest.php`
+* `app/Models/Buku.php`
+* `app/Models/EksemplarBuku.php`
+* `resources/views/buku/index.blade.php`
+* `resources/views/buku/create.blade.php`
+* `resources/views/buku/edit.blade.php`
+* `resources/views/buku/show.blade.php`
+* `resources/views/buku/label-print.blade.php`
+* `database/factories/BukuFactory.php`
+* `database/factories/EksemplarBukuFactory.php`
+* `database/seeders/BukuSeeder.php`
+* `tests/Feature/BukuTest.php`
+
+### 6. Status Pengujian & Build
+* **Automated Testing:** `27 tests passed (107 assertions)` mencakup autentikasi, registrasi, logout, pembatasan role, dashboard, CRUD katalog buku, generate kode inventaris, pembaruan kondisi eksemplar, filter katalog, serta cetak label.
 * **Frontend Build:** Asset telah dikompilasi menggunakan `npm run build`.
 * **Local Server:** Berjalan di `http://127.0.0.1:8000`.
 
@@ -116,7 +145,7 @@ Sistem ini menggunakan pendekatan **normalisasi katalog dan eksemplar (Opsi B)**
 ---
 
 ## Roadmap Selanjutnya
-* [ ] **Modul Data Master Buku & Eksemplar:** CRUD katalog `buku`, `KodeInventarisService` untuk generate kode inventaris otomatis, manajemen kondisi fisik per eksemplar, dan cetak label KIB E.
+* [x] **Modul Data Master Buku & Eksemplar:** CRUD katalog `buku`, `KodeInventarisService` untuk generate kode inventaris otomatis, manajemen kondisi fisik per eksemplar, dan cetak label KIB E.
 * [ ] **Modul Data Peminjam:** CRUD data Siswa dan Guru.
 * [ ] **Modul Sirkulasi:** Transaksi peminjaman & pengembalian dengan `SirkulasiService` (`DB::transaction`) dan perhitungan denda keterlambatan.
 * [ ] **Integrasi Dashboard & Laporan:** Menghubungkan KPI dashboard ke data database nyata serta menyusun halaman rekap inventaris dan riwayat sanksi siap cetak/PDF.

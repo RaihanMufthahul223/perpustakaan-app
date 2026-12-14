@@ -160,12 +160,12 @@
 
             <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                 <span class="text-[11px] text-slate-400">Cek detail per buku</span>
-                <span title="Modul segera hadir" class="inline-flex cursor-not-allowed items-center gap-1 text-[11px] font-semibold text-indigo-600">
+                <a href="{{ route('buku.index') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 transition hover:text-indigo-700">
                     Kelola Master
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                     </svg>
-                </span>
+                </a>
             </div>
         </section>
 
